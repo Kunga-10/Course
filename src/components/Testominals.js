@@ -35,6 +35,10 @@ const Testominals = (props) => {
 
     }
 
+    const resetHandler = () => {
+        setIndex(0);
+    }
+
     return (
     <div className="w-[85vw} md:w-[700px] bg-white  flex flex-col justify-center
     items-center mt-10 p-10 transition-all duration-700 hover:shadow-xl">
@@ -51,9 +55,19 @@ const Testominals = (props) => {
         </button>
      </div>
  
-     <div  >
-        <button onClick={supriseMeHandler} className=' cursor-pointer font-bold text-md text-center bg-violet-500 py-2 px-10'>
+     <div className='flex flex-wrap justify-center gap-3 mt-4'>
+        <button
+          onClick={supriseMeHandler}
+          className='cursor-pointer font-bold text-md text-center bg-violet-500 text-white py-2 px-10 rounded-md hover:bg-violet-600 transition'
+        >
             Suprise Me
+        </button>
+        <button
+          onClick={resetHandler}
+          disabled={index === 0}
+          className='cursor-pointer font-bold text-md text-center border border-violet-500 text-violet-600 py-2 px-10 rounded-md hover:bg-violet-50 transition disabled:cursor-not-allowed disabled:opacity-50'
+        >
+            Reset
         </button>
      </div>
 
