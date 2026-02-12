@@ -1,0 +1,49 @@
+{
+  "info": {
+    "name": "Electronics E-Commerce Microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": {"raw": "http://localhost:8080/api/auth/register", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","auth","register"]},
+        "body": {"mode": "raw", "raw": "{\n  \"email\": \"user@demo.com\",\n  \"password\": \"Pass@123\",\n  \"fullName\": \"Demo User\"\n}"}
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": {"raw": "http://localhost:8080/api/auth/login", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","auth","login"]},
+        "body": {"mode": "raw", "raw": "{\n  \"email\": \"user@demo.com\",\n  \"password\": \"Pass@123\"\n}"}
+      }
+    },
+    {
+      "name": "Products",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "http://localhost:8080/api/products?page=0&size=10", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","products"], "query": [{"key":"page","value":"0"},{"key":"size","value":"10"}]}
+      }
+    },
+    {
+      "name": "Create Order",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": {"raw": "http://localhost:8080/api/orders", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","orders"]},
+        "body": {"mode": "raw", "raw": "{\n  \"userId\": 1,\n  \"items\": [\n    {\"productId\": 1, \"quantity\": 1}\n  ]\n}"}
+      }
+    },
+    {
+      "name": "Payment Callback",
+      "request": {
+        "method": "POST",
+        "url": {"raw": "http://localhost:8080/api/payments/callback?transactionId=tx-1&orderId=1&success=true", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","payments","callback"], "query":[{"key":"transactionId","value":"tx-1"},{"key":"orderId","value":"1"},{"key":"success","value":"true"}]}
+      }
+    }
+  ]
+}

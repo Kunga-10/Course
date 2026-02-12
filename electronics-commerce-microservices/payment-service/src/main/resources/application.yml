@@ -1,0 +1,25 @@
+server:
+  port: 8084
+spring:
+  application:
+    name: payment-service
+  datasource:
+    url: jdbc:mysql://mysql-payment:3306/payment_db
+    username: payment
+    password: paymentpass
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  kafka:
+    bootstrap-servers: kafka:9092
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
