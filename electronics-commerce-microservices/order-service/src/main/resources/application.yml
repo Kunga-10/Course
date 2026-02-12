@@ -1,0 +1,31 @@
+server:
+  port: 8083
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: jdbc:mysql://mysql-order:3306/order_db
+    username: order
+    password: orderpass
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  kafka:
+    bootstrap-servers: kafka:9092
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka
+resilience4j:
+  circuitbreaker:
+    instances:
+      productClient:
+        failureRateThreshold: 50
+        slidingWindowSize: 10
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
